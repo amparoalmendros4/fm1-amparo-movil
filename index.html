@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FM-1 de Amparo</title>
-<link rel="stylesheet" href="panel.css">
-<script src="panel.js" defer></script>
+<link rel="stylesheet" href="panel.css?v=2">
+<script src="panel.js?v=2" defer></script>
 </head>
 <body>
 <main>
@@ -22,6 +22,28 @@
 </div>
 <div class="keys" id="keys" aria-label="Teclado táctil"></div>
 <p id="status" role="status">Cargando sonidos…</p>
+</section>
+<section class="instrument" aria-labelledby="record-heading">
+<h2 id="record-heading">Graba lo que tocas</h2>
+<div class="actions">
+<button type="button" id="record" aria-pressed="false">● Grabar</button>
+<a id="save-take" hidden>Guardar grabación</a>
+</div>
+<audio id="take" controls hidden></audio>
+<p id="record-status" role="status">Graba el teclado y el acompañamiento en el móvil.</p>
+</section>
+<section class="instrument" aria-labelledby="style-heading">
+<h2 id="style-heading">Estilos</h2>
+<div class="actions">
+<label>Estilo<select id="style" disabled></select></label>
+<button type="button" id="style-play" aria-pressed="false" disabled>Iniciar estilo</button>
+</div>
+<p id="style-status" role="status">Elige un estilo y toca encima.</p>
+<details>
+<summary>Cargar un estilo propio (.sty)</summary>
+<label>Archivo de estilo<input id="style-file" type="file" accept=".sty,.prs,.sst,.pcs,.bcs,.mid"></label>
+<p>Se abre en este dispositivo. La reproducción usa los sonidos del emulador.</p>
+</details>
 </section>
 <section class="instrument" aria-label="Demos">
 <div class="actions">

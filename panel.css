@@ -57,3 +57,12 @@ select { width: 100%; }
 p { margin: .55rem 0 0; color: #e2dfd8; }
 #connect { background: #ffc286; color: #251509; }
 footer a { color: #a7e8df; }
+h2 { font-size: 1.25rem; margin: 0 0 .55rem; }
+#record { background: #ffb9b1; color: #381611; }
+#record[aria-pressed="true"], #style-play[aria-pressed="true"] { background: #89e8da; color: #112924; }
+#take { width: 100%; margin-top: .55rem; }
+#save-take { color: #a7e8df; font-weight: 700; padding-block: .6rem; }
+details { margin-top: .7rem; }
+summary { cursor: pointer; min-height: 2rem; }
+details label { margin-top: .4rem; }
+#style-file { max-width: 100%; font: inherit; }
