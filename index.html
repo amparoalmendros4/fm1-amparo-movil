@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-1 de Amparo</title>
+<link rel="stylesheet" href="panel.css">
+<script src="panel.js" defer></script>
+</head>
+<body>
+<main>
+<h1>FM-1 de Amparo</h1>
+<section class="instrument" aria-label="Instrumento">
+<div class="controls">
+<label>Emulador<select id="edition"><option value="boom-bap">Boom Bap V01</option><option value="orquesta">Orquesta V08</option></select></label>
+<label>Sonido<select id="sound" disabled><option>Cargando…</option></select></label>
+<div class="octave">
+<button id="down" type="button" aria-label="Bajar una octava">−</button>
+<output id="octave">Octava 4</output>
+<button id="up" type="button" aria-label="Subir una octava">+</button>
+</div>
+</div>
+<div class="keys" id="keys" aria-label="Teclado táctil"></div>
+<p id="status" role="status">Cargando sonidos…</p>
+</section>
+<section class="instrument" aria-label="Demos">
+<div class="actions">
+<button type="button" data-part="a">Escuchar parte A</button>
+<button type="button" data-part="b">Escuchar parte B</button>
+<button type="button" id="stop">Parar</button>
+</div>
+<audio id="demo" preload="none"></audio>
+</section>
+<section class="instrument midi" aria-label="Teclado MIDI">
+<div class="actions">
+<button type="button" id="connect">Conectar Arturia / MIDI</button>
+<label>Entrada MIDI<select id="input" disabled><option>Sin conectar</option></select></label>
+</div>
+<p id="midi" role="status">Conecta el Arturia por USB y pulsa el botón.</p>
+</section>
+<footer><a href="creditos.txt">Créditos de los sonidos</a></footer>
+</main>
+</body>
+</html>
