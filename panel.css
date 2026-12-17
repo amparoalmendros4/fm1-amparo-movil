@@ -66,3 +66,10 @@ details { margin-top: .7rem; }
 summary { cursor: pointer; min-height: 2rem; }
 details label { margin-top: .4rem; }
 #style-file { max-width: 100%; font: inherit; }
+
+.mixer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem 1rem}
+.mixer-grid label{min-width:0;display:grid;gap:.12rem;font-weight:700}
+.mixer-grid label span{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.mixer-grid output{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mixer-grid input[type=range]{width:100%;margin:0;min-height:44px;accent-color:#e48754;cursor:pointer}
+.mixer-grid input:focus-visible{outline:3px solid currentColor;outline-offset:2px}

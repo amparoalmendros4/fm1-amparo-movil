@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FM-1 de Amparo</title>
-<link rel="stylesheet" href="panel.css?v=2">
-<script src="panel.js?v=2" defer></script>
+<link rel="stylesheet" href="panel.css?v=3">
+<script src="panel.js?v=3" defer></script>
 </head>
 <body>
 <main>
@@ -22,6 +22,14 @@
 </div>
 <div class="keys" id="keys" aria-label="Teclado táctil"></div>
 <p id="status" role="status">Cargando sonidos…</p>
+</section>
+<section class="instrument mixer" aria-labelledby="mixer-heading">
+<h2 id="mixer-heading">Volumen</h2>
+<div class="mixer-grid">
+<label><span>Melodía <output for="vol-melody" id="vol-melody-value">100%</output></span><input id="vol-melody" type="range" min="0" max="100" value="100"></label>
+<label><span>Acompañamiento del estilo <output for="vol-style" id="vol-style-value">100%</output></span><input id="vol-style" type="range" min="0" max="100" value="100"></label>
+<label><span>Demos A/B <output for="vol-demo" id="vol-demo-value">100%</output></span><input id="vol-demo" type="range" min="0" max="100" value="100"></label>
+</div>
 </section>
 <section class="instrument" aria-labelledby="record-heading">
 <h2 id="record-heading">Graba lo que tocas</h2>

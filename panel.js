@@ -10,7 +10,8 @@ const banks = new Map();
 const buffers = new Map();
 const active = new Map();
 const midiStatus = $('midi');
-let bank, audio, master, midi, input, preferredInput;
+let bank, audio, master, mixer, midi, input, preferredInput;
+const mixLevels = {melody:100, style:100, demo:100};
 let octave = 4;
 let selection = 0;
 
@@ -20,9 +21,29 @@ async function startAudio() {
     master = audio.createGain();
     master.gain.value = .62;
     master.connect(audio.destination);
-    audio.createMediaElementSource(demo).connect(master);
+    mixer = {melody:audio.createGain(), style:audio.createGain(), demo:audio.createGain()};
+    for (const bus of Object.values(mixer)) bus.connect(master);
+    audio.createMediaElementSource(demo).connect(mixer.demo);
+    volumes(true);
   }
   if (audio.state !== 'running') await audio.resume();
+}
+
+function volumes(initial = false) {
+  if (!mixer) return;
+  for (const [name, bus] of Object.entries(mixer)) {
+    const gain = mixLevels[name] / 100;
+    if (initial) bus.gain.value = gain;
+    else bus.gain.setTargetAtTime(gain, audio.currentTime, .02);
+  }
+}
+for (const name of ['melody','style','demo']) {
+  $('vol-' + name).addEventListener('input', event => {
+    const value = Number(event.target.value);
+    mixLevels[name] = value;
+    $('vol-' + name + '-value').textContent = value + '%';
+    volumes();
+  });
 }
 
 function release(id) {
@@ -69,7 +90,7 @@ function noteOn(id, note, velocity, key) {
   node.loop = buffer.duration > .55;
   node.loopStart = .20;
   node.loopEnd = .55;
-  node.connect(gain).connect(master);
+  node.connect(gain).connect(mixer.melody);
   const voice = {node, gain, key};
   active.set(id, voice);
   key?.classList.add('playing');
@@ -360,7 +381,7 @@ stylePlay.addEventListener('click', async () => {
     styleSource = audio.createBufferSource();
     styleSource.buffer = buffer;
     styleSource.loop = true;
-    styleSource.connect(master);
+    styleSource.connect(mixer.style);
     styleSource.start();
     styleStatus.textContent = 'Sonando ' + style.selectedOptions[0].textContent + '.';
   } catch {
